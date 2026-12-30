@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Snapchat</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23fffc00'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='40' font-family='Arial' font-weight='700' fill='%23111'%3ES%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="auth-screen" id="authScreen" hidden>
+      <section class="auth-card" aria-labelledby="authTitle">
+        <div class="ghost-mark" aria-label="Snap-inspired ghost logo">
+          <svg viewBox="0 0 64 64">
+            <path d="M32 7c-10 0-17 8-17 19 0 7-4 10-7 12 4 4 9 4 13 3 1 5 5 8 11 8s10-3 11-8c4 1 9 1 13-3-3-2-7-5-7-12C49 15 42 7 32 7Z"/>
+            <path d="M24 30c1 3 4 5 8 5s7-2 8-5M28 24h.1M36 24h.1"/>
+          </svg>
+        </div>
+
+        <h1 id="authTitle">Log In</h1>
+        <p class="auth-subtitle" id="authSubtitle">to continue to Ads Manager</p>
+
+        <form class="auth-form" id="authForm">
+          <label id="nameField" hidden>
+            <span>Name</span>
+            <input id="nameInput" type="text" autocomplete="name" />
+          </label>
+          <label>
+            <span id="usernameLabel">Username or Email</span>
+            <input id="usernameInput" type="text" autocomplete="username" />
+          </label>
+          <label>
+            <span>Password</span>
+            <input id="passwordInput" type="password" autocomplete="current-password" />
+          </label>
+          <button type="button" class="forgot-button" id="forgotButton">Forgot Password</button>
+          <button type="submit" class="auth-submit" id="authSubmit">Log In</button>
+        </form>
+      </section>
+
+      <button class="auth-switch" id="authSwitch">
+        <span id="switchPrompt">New To Snapchat?</span>
+        <strong id="switchAction">Sign Up</strong>
+      </button>
+    </main>
+
+    <main class="phone-shell" id="phoneShell">
+      <aside class="side-nav" aria-label="Main navigation">
+        <button class="profile-button" aria-label="Profile">
+          <span>JD</span>
+        </button>
+
+        <nav class="nav-icons">
+          <button class="nav-icon active" data-tab="chat" aria-label="Chats">
+            <svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.5 9.7 9.7 0 0 1-4-.9L3 21l1.8-4.8A8.2 8.2 0 0 1 3 11.5a8.5 8.5 0 0 1 9-8.5 8.5 8.5 0 0 1 9 8.5Z"/></svg>
+          </button>
+          <button class="nav-icon" data-tab="camera" aria-label="Camera">
+            <svg viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg>
+          </button>
+          <button class="nav-icon" data-tab="stories" aria-label="Stories">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/></svg>
+          </button>
+          <button class="nav-icon" data-tab="map" aria-label="Map">
+            <svg viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Z"/><path d="M9 3v15M15 6v15"/></svg>
+          </button>
+        </nav>
+
+        <button class="nav-icon settings" aria-label="Settings">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.42 1.42-.06-.06A1.7 1.7 0 0 0 16.44 18a1.7 1.7 0 0 0-1.03 1.56V20h-2v-.48A1.7 1.7 0 0 0 12.4 18a1.7 1.7 0 0 0-1.88.34l-.06.06-1.42-1.42.06-.06A1.7 1.7 0 0 0 9.44 15a1.7 1.7 0 0 0-1.56-1.03H7.4v-2h.48A1.7 1.7 0 0 0 9.44 10.95a1.7 1.7 0 0 0-.34-1.88l-.06-.06L10.46 7.6l.06.06a1.7 1.7 0 0 0 1.88.34A1.7 1.7 0 0 0 13.43 6.44V5.96h2v.48A1.7 1.7 0 0 0 16.46 8a1.7 1.7 0 0 0 1.88-.34l.06-.06 1.42 1.42-.06.06a1.7 1.7 0 0 0-.34 1.88A1.7 1.7 0 0 0 21 12v2h-.48A1.7 1.7 0 0 0 19.4 15Z"/></svg>
+        </button>
+      </aside>
+
+      <section class="chat-list-pane">
+        <header class="topbar">
+          <button class="profile-button mobile-profile" aria-label="Profile"><span>JD</span></button>
+          <h1>Chat</h1>
+          <div class="top-actions">
+            <button class="round-action" id="searchToggle" aria-label="Search">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            </button>
+            <button class="round-action" id="newChat" aria-label="New chat">
+              <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <label class="search-box" id="searchBox">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <input id="friendSearch" type="search" placeholder="Search" />
+        </label>
+
+        <div class="story-strip" aria-label="Friends">
+          <button class="story-item my-story" data-name="My Story">
+            <span class="story-ring"><span class="avatar avatar-me">JD</span><span class="add-story">+</span></span>
+            <small>My Story</small>
+          </button>
+          <button class="story-item" data-name="Maya">
+            <span class="story-ring"><span class="avatar avatar-maya">MC</span></span>
+            <small>Maya</small>
+          </button>
+          <button class="story-item" data-name="Liam">
+            <span class="story-ring"><span class="avatar avatar-liam">LW</span></span>
+            <small>Liam</small>
+          </button>
+          <button class="story-item" data-name="Sofia">
+            <span class="story-ring viewed"><span class="avatar avatar-sofia">SR</span></span>
+            <small>Sofia</small>
+          </button>
+          <button class="story-item" data-name="Noah">
+            <span class="story-ring"><span class="avatar avatar-noah">NK</span></span>
+            <small>Noah</small>
+          </button>
+        </div>
+
+        <div class="section-title">
+          <h2>Friends</h2>
+        </div>
+
+        <div class="chat-list" id="chatList">
+          <button class="chat-row active" data-name="Maya Chen" data-status="Online" data-initials="MC" data-class="avatar-maya">
+            <span class="snap-avatar avatar-maya"><span>MC</span></span>
+            <span class="chat-meta"><strong>Maya Chen</strong><small><i class="snap streak"></i> Delivered · 2m</small></span>
+            <span class="unread-dot"></span>
+            <span class="camera-open" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg></span>
+          </button>
+          <button class="chat-row" data-name="Liam Wright" data-status="Active now" data-initials="LW" data-class="avatar-liam">
+            <span class="snap-avatar avatar-liam"><span>LW</span></span>
+            <span class="chat-meta"><strong>Liam Wright</strong><small><i class="snap opened"></i> Opened · 18m</small></span>
+            <span class="camera-open" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg></span>
+          </button>
+          <button class="chat-row" data-name="Sofia Reyes" data-status="Away" data-initials="SR" data-class="avatar-sofia">
+            <span class="snap-avatar avatar-sofia"><span>SR</span></span>
+            <span class="chat-meta"><strong>Sofia Reyes</strong><small><i class="snap streak"></i> New Snap · 1h</small></span>
+            <span class="unread-dot"></span>
+            <span class="camera-open" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg></span>
+          </button>
+          <button class="chat-row" data-name="Noah Kim" data-status="Offline" data-initials="NK" data-class="avatar-noah">
+            <span class="snap-avatar avatar-noah"><span>NK</span></span>
+            <span class="chat-meta"><strong>Noah Kim</strong><small><i class="snap opened"></i> Received · 3h</small></span>
+            <span class="camera-open" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg></span>
+          </button>
+          <button class="chat-row" data-name="Ella Brooks" data-status="Active now" data-initials="EB" data-class="avatar-ella">
+            <span class="snap-avatar avatar-ella"><span>EB</span></span>
+            <span class="chat-meta"><strong>Ella Brooks</strong><small><i class="snap opened"></i> Sent · Yesterday</small></span>
+            <span class="camera-open" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg></span>
+          </button>
+        </div>
+      </section>
+
+      <section class="conversation-pane">
+        <header class="conversation-header">
+          <button class="back-button" aria-label="Back">
+            <svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <button class="person-heading" aria-label="Friend profile">
+            <span class="header-avatar avatar-maya" id="chatAvatar">MC</span>
+            <span><strong id="chatName">Maya Chen</strong><small id="chatStatus">Online</small></span>
+          </button>
+          <div class="conversation-actions">
+            <button class="round-action" aria-label="Video call">
+              <svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg>
+            </button>
+            <button class="round-action" aria-label="More options">
+              <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="conversation" id="conversation">
+          <div class="day-label">Today</div>
+          <div class="message received">
+            <span class="bubble">Hey! Are we still on for coffee this week?</span>
+            <time>10:32 AM</time>
+          </div>
+          <div class="message sent">
+            <span class="bubble">Absolutely. I found a place near the park.</span>
+            <time>10:34 AM</time>
+          </div>
+          <div class="message received">
+            <span class="bubble">Perfect — I’ve been wanting to try somewhere new.</span>
+            <time>10:36 AM</time>
+          </div>
+          <div class="message sent">
+            <span class="bubble">Thursday works for me! Let’s say 11:30?</span>
+            <time>10:38 AM</time>
+          </div>
+        </div>
+
+        <form class="composer" id="composer">
+          <button type="button" class="camera-button" aria-label="Take photo">
+            <svg viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg>
+          </button>
+          <input id="messageInput" type="text" placeholder="Send a chat" autocomplete="off" />
+          <button type="button" class="mic-button" aria-label="Record audio">
+            <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg>
+          </button>
+          <button type="submit" class="send-button" aria-label="Send">
+            <svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4 20-7Z"/><path d="M22 2 11 13"/></svg>
+          </button>
+        </form>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
